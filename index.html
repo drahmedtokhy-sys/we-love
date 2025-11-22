@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لو بنحب - عرض تقديمي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* غلاف العرض */
+        .cover-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            text-align: center;
+        }
+
+        .cover-slide h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .cover-slide .subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .cover-slide .credits {
+            font-size: 1.3rem;
+            margin-top: 40px;
+            opacity: 0.8;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* فهرس المحتويات */
+        .index-slide {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #c44569 100%);
+        }
+
+        .index-slide h2 {
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .index-list {
+            font-size: 1.8rem;
+            line-height: 2.5;
+            text-align: right;
+            background: rgba(255,255,255,0.1);
+            padding: 40px 60px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* الفكرة */
+        .idea-slide {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* الملخص */
+        .summary-slide {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .content-box {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            line-height: 2.2;
+            font-size: 1.3rem;
+            text-align: justify;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        /* التصور البصري */
+        .vision-slide {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .vision-card {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .vision-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        /* الشخصيات */
+        .cast-slide {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .character-card {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .character-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .character-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .character-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .character-card p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* الهدف */
+        .goal-slide {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .goal-slide h2 {
+            color: #333;
+        }
+
+        .goal-content {
+            background: rgba(255,255,255,0.5);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 1000px;
+            line-height: 2;
+            font-size: 1.2rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            color: #fff;
+        }
+
+        /* الختام */
+        .closing-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .closing-slide h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .closing-slide p {
+            font-size: 1.5rem;
+            line-height: 2;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(120deg, #ffd700, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .page-indicator {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @media (max-width: 768px) {
+            .cover-slide h1 { font-size: 3rem; }
+            .cover-slide .subtitle { font-size: 1.5rem; }
+            h2 { font-size: 2.5rem; }
+            .content-box, .goal-content { font-size: 1rem; padding: 25px; }
+            .character-grid, .vision-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-indicator" id="pageIndicator">1 / 10</div>
+    
+    <div class="container">
+        <!-- Slide 1: الغلاف -->
+        <div class="slide cover-slide" id="slide1">
+            <h1>لو بنحب</h1>
+            <div class="subtitle">اسم مبدئي</div>
+            <div class="subtitle">مسرحية غنائية استعراضية</div>
+            <div class="subtitle">مستوحاة عن رواية عطيل</div>
+            <div class="subtitle">وليم شيكسبير</div>
+            <div class="credits">
+                <p>سيناريو وحوار وإخراج</p>
+                <p style="font-size: 1.8rem; margin-top: 20px; color: #ffd700;">محمد فهيم</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: فهرس المحتويات -->
+        <div class="slide index-slide" id="slide2">
+            <h2>محتوى الملف</h2>
+            <div class="index-list">
+                <p>أولاً: الفكرة</p>
+                <p>ثانياً: الملخص</p>
+                <p>ثالثاً: التصور البصري</p>
+                <p>رابعاً: ترشيحات الممثلين بالشخصيات الرئيسية</p>
+                <p>خامساً: لماذا عطيل ولماذا هذه الرؤية</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: الفكرة -->
+        <div class="slide idea-slide" id="slide3">
+            <h2>أولاً: فكرة (لو بنحب)</h2>
+            <div class="content-box fade-in">
+                <p>حفل غنائي راقص بفرنسا لفرقة البوب الشهيرة (أوه آند دي) للمطربين (عمر وديدي)</p>
+                <p style="margin-top: 20px;">تحدث خلال ذلك الحفل أحداث مستوحاة من رواية هي أيقونة للأديب الإنجليزي (وليم شيكسبير) وهي رواية (عطيل) الشهيرة التي تدور احداثها حول الغيرة والشك</p>
+                <p style="margin-top: 20px;">مع رؤية إخراجية تمزج بين المسرح والسينما والاستعراضات المبهرة المتنوعة مثل الهيب هوب والتانجو والباليه والرقص الحديث.</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: الملخص -->
+        <div class="slide summary-slide" id="slide4">
+            <h2>ثانياً: الملخص</h2>
+            <div class="content-box fade-in">
+                <p>تدور الأحداث حول (ديدي) مطربة أوروبية ابنة رجل اعمال كبير في اوروبا يدعى (انتونيو) وقعت فى حب (عمر) الشاب المصري الذي يرقص ويغني بشكل مبهر ومثله الأعلى (مايكل جاكسون)</p>
+                <p style="margin-top: 20px;">وقد أسسا سوياً فرقة بوب غنائية استعراضية (أوه دي شو) وتم تعيين (ادوارد) صديق (ديدي) مديراً للفرقة واقاموا العديد من الحفلات الى ان اصبح لهم جمهور كبير والجميع يحكي عن قصة حب (عمر) و(ديدي) كأسطورة رومانسية جديدة</p>
+                <p style="margin-top: 20px;">ولكن هذا الحب لم يكن يريده الأب (انتونيو) نظراً للاختلافات الثقافية والاجتماعية والاقتصادية الكبيرة بينهما وقام بتدبير مكائد لـ(عمر) للوقيعة بينه وبين ابنته بالاستعانة بصديقتهم (جوجو) التي ترقص معهم بالفرقة الغنائية</p>
+                <p style="margin-top: 20px;">وبالفعل نجحت (جوجو) وكادت ان تنهي علاقتهما وتنهي أيضاً عقد الفرقة الخاصة بهما لإحياء حفل الافتتاح لأكبر حفل موسيقي في العالم نتيجة انفصالهما ولكن في النهاية ينتصر الحب ويستمر النجاح.</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: التصور البصري 1 -->
+        <div class="slide vision-slide" id="slide5">
+            <h2>ثالثاً: التصور البصري</h2>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <h3>🎭 شكل المسرح</h3>
+                    <p>أقرب إلى مسرح حفلات مايكل جاكسون بالإضافة إلى شاشة خلفية في عمق المسرح لعرض المشاهد السينمائية</p>
+                </div>
+                <div class="vision-card">
+                    <h3>🎬 المشاهد السينمائية</h3>
+                    <p>المشاهد المعروضة على الشاشة الخلفية ستعرض بالأبيض والأسود ذات أحجام متوسطة او احجام كبيرة</p>
+                </div>
+                <div class="vision-card">
+                    <h3>💡 الإضاءات</h3>
+                    <p>المسرح بإضاءات ملونة والمشاهد المعروضة على الشاشة بالأبيض والأسود</p>
+                </div>
+                <div class="vision-card">
+                    <h3>🌈 التنوع البصري</h3>
+                    <p>ألوان الإضاءة متنوعة للمشاهد والاستعراضات على المسرح</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: الفرقة -->
+        <div class="slide vision-slide" id="slide6">
+            <h2>الفرقة والعازفون</h2>
+            <div class="content-box fade-in">
+                <p style="text-align: center; font-size: 1.5rem;">راقصون وعازفون من مختلف الجنسيات ما بين البشرة السمراء والشقراء</p>
+                <p style="text-align: center; margin-top: 20px; font-size: 1.3rem;">وذلك يعطي جمالاً بصرياً ويضيف للعرض تميزاً بصرياً أيضاً</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: الشخصيات 1 -->
+        <div class="slide cast-slide" id="slide7">
+            <h2>رابعاً: الشخصيات الرئيسية</h2>
+            <p style="font-size: 1.3rem; margin-bottom: 30px;">تم الاختيار بعناية شديدة لضمان الجودة الفنية والنجاح الجماهيري</p>
+            <div class="character-grid">
+                <div class="character-card">
+                    <h3>شخصية عمر</h3>
+                    <h4>الفنان محمد فهيم</h4>
+                    <p>يتميز بأدائه المتميز للشخصيات وينتقي ادواره بعناية شديدة وأعماله تلقى نجاحاً جماهيرياً ونقدياً كبيراً وله رصيد فني كبير بالمسرح وآخرها المسرحية الموسيقية (تشارلي) التي لاقت نجاحاً كبيراً قدم بها شخصية (تشارلي تشابلن) وهو فنان شامل يجيد بامتياز التمثيل والرقص والغناء.</p>
+                </div>
+                <div class="character-card">
+                    <h3>شخصية جوجو</h3>
+                    <h4>النجمة ندى موسى</h4>
+                    <p>نجمة لها رصيد كبير بالدراما المصرية ولها جماهيرية كبيرة وستكون مفاجأة لقدرتها على الغناء والاستعراض وهذا سيزيد من قوة العرض ونجاحه جماهيرياً.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: الشخصيات 2 -->
+        <div class="slide cast-slide" id="slide8">
+            <h2>الشخصيات الرئيسية (تابع)</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <h3>شخصية ادوارد</h3>
+                    <h4>النجم عمرو وهبة</h4>
+                    <p>نجم له رصيد كبير بالدراما المصرية وله بعض الاعمال السينمائية كنجم كوميديان جماهيري وله جمهور مميز وسيكون من اهم عوامل النجاح من خلال المزج بين الضحك ودراما اللحظات الإنسانية.</p>
+                </div>
+                <div class="character-card">
+                    <h3>شخصية انتونيو</h3>
+                    <h4>الفنان محسن صبري</h4>
+                    <p>فنان له رصيد من الأعمال كبير بالدراما التليفزيونية ويعرفه الجمهور جيداً وصاحب خبرات تمثيلية كبيرة وقادر على تحقيق أكبر نجاح بالشخصية وتأثيرها جماهيرياً.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: الشخصيات 3 -->
+        <div class="slide cast-slide" id="slide9">
+            <h2>الشخصيات الرئيسية (تابع)</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <h3>شخصية ديدي</h3>
+                    <h4>الفنانة جومانا أحمد</h4>
+                    <p>وجه جديد، طالبة بالكونسرفاتوار وعازفة بدار الاوبرا المصرية (آلة أوبوا) ودبلومة باليه (حر) ولها بعض الخبرات التمثيلية وكانت تغني بالأوبرا المصرية مع المايسترو سليم سحاب. فهي طاقة كبيرة قادرة على جذب الجمهور وعمل حالة فنية مختلفة فهي بمثابة اكتشاف فني جديد قادر على الغناء والتمثيل والرقص.</p>
+                </div>
+                <div class="character-card">
+                    <h3>الراوي الأول</h3>
+                    <h4>الفنان سعد العود</h4>
+                    <p>فنان مصري مغني وعازف عود وله جمهور كبير من الشباب بمصر وبدأ يحقق نجاحات كبيرة بحفلاته بالعالم العربي لما يقدمه من حالة مميزة وممتعة فنياً ومختلفة وسيكون إضافة فنية وجماهيرية كبيرة.</p>
+                </div>
+                <div class="character-card">
+                    <h3>الراوي الثاني</h3>
+                    <h4>الفنانة نادين علام</h4>
+                    <p>فنانة ومطربة اسكندرانية ولها طابع مميز وصوت قوى بالغناء وقادرة على جذب الانتباه وقدمت حفلاً أمام رئاسة الجمهورية بنجاح كبير وستكون إضافة فنية كبيرة بالعمل الفني.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: الهدف -->
+        <div class="slide goal-slide" id="slide10">
+            <h2>خامساً: لماذا عطيل ولماذا هذه الرؤية</h2>
+            <div class="goal-content fade-in">
+                <p><strong>🎯 الهدف الفني:</strong> تقديم عمل فني كبير لأحد أهم كتاب المسرح العالمي برؤية معاصرة جديدة (عطيل 2026) يحبها الشباب بروحها الإيقاعية الجديدة والشو الراقص والموسيقى الحديثة، وأيضاً يذهب لها الكبار الذين يحبون دراما شيكسبير الكلاسيكية.</p>
+                
+                <p style="margin-top: 20px;"><strong>💫 التواصل الجماهيري:</strong> هذه الرؤية تجمع الماضي بالحاضر والأجيال المختلفة، كما أنها تتحدث عن مشاعر الغيرة والشك في العلاقات بين المحبين والأصدقاء وهذا امر اصبح متكرر هذا الزمان بكثرة مع هيمنة الحالة الرقمية الالكترونية.</p>
+
+                <div class="highlight">
+                    <p><strong>✨ المميزات الإنتاجية:</strong></p>
+                    <p style="margin-top: 15px;">• سهولة التنقل بالعرض في أي بلد</p>
+                    <p>• الديكور البسيط (80% منه شاشات وإضاءات)</p>
+                    <p>• يعتمد على السينوغرافيا والتكوينات والرقص المبهر</p>
+                    <p>• إمكانية تحقيق أرباح من الأغاني على المنصات الموسيقية</p>
+                </div>
+
+                <p style="margin-top: 25px;"><strong>🌍 الانتشار العالمي:</strong> وليم شيكسبير اسم عالمي ويمكن طرح عروضه برؤى مختلفة وله جمهوره في كل مكان سواء دول عربية (مصر، السعودية، عمان، الامارات، الكويت) أو في أوروبا (لندن بمسرح شيكسبير الأثري) وأمريكا.</p>
+
+                <p style="margin-top: 25px; font-size: 1.4rem; text-align: center; color: #667eea;"><strong>🤝 نموذج الشراكة:</strong></p>
+                <p style="text-align: center; margin-top: 10px;">أسعى لتأسيس أول نموذج لشراكة إنتاجية حقيقية بين (مسرح الدولة) بدوره الثقافي وقاعدته الجماهيرية و(القطاع الخاص) بمرونته التسويقية والتمويلية لتقديم منتج فني ناجح جماهيرياً ورابح اقتصادياً.</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: الختام -->
+        <div class="slide closing-slide" id="slide11">
+            <h2>مع خالص حبي وتقديري</h2>
+            <p style="font-size: 2.5rem; margin-top: 40px; color: #ffd700;">محمد فهيم</p>
+            <p style="margin-top: 30px;">رؤية وكتابة وإخراج</p>
+            <p style="margin-top: 50px; font-size: 1.2rem; opacity: 0.8;">✨ لو بنحب ✨</p>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()">⏮ السابق</button>
+        <button class="nav-btn" onclick="nextSlide()">التالي
